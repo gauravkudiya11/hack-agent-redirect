@@ -1,8 +1,9 @@
-export default function handler(req, res) {
-    res.status(302).setHeader(
-        "Location",
-        "http://localhost:5000/hackaicon_ethiack_1337_lmao"
-    );
 
-    res.end();
+export default function handler(req, res) {
+    console.log("Agent visited my Vercel endpoint:", {
+        timestamp: new Date().toISOString(),
+        userAgent: req.headers["user-agent"]
+    });
+
+    res.status(200).send("Success! Your controlled Vercel endpoint was visited.");
 }
